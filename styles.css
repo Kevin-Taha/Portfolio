@@ -306,14 +306,15 @@ main > div {
   transform-origin: 25% bottom;
 }
 [open] ~ .scene { display: block; }
-.scene a {
+.scene [data-note] {
   pointer-events: auto;
+  cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
   translate: calc(var(--look, 0) * var(--depth) * -1px);
 }
-.scene a:first-child { --depth: 6; }
-.scene a:last-child { --depth: 13; }
+.scene [data-note]:first-child { --depth: 6; }
+.scene [data-note]:last-child { --depth: 13; }
 .leaf { opacity: 0; transform-origin: 208px 185px; }
 /* An open note wakes the drawing it belongs to. */
 .sand:has([aria-controls="note-scriptorium"][aria-expanded="true"]) .note { transform: translateX(-14px); }
@@ -589,7 +590,7 @@ h2::before {
   @keyframes drift { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
   @keyframes note-in { from { opacity: 0; transform: translateY(-4px); } }
   .note, .pick, .stick { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .scene a { transition: translate 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .scene [data-note] { transition: translate 900ms cubic-bezier(0.22, 1, 0.36, 1); }
   .sand:has([aria-controls="note-scriptorium"][aria-expanded="true"]) .leaf { animation: turn 950ms 60ms cubic-bezier(0.45, 0, 0.3, 1); }
   .sand:has([aria-controls="note-overworld"][aria-expanded="true"]) .pick { animation: choose 4s steps(8) infinite; }
   @keyframes turn {
